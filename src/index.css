@@ -1,13 +1,82 @@
-body {
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #0a0a0a;
+  color: #e5e5e5;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+/* Responsive móvil */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed !important;
+    left: -220px !important;
+    top: 0;
+    height: 100vh;
+    z-index: 260;
+    transition: left .25s ease;
+  }
+
+  .sidebar.open {
+    left: 0 !important;
+  }
+
+  .overlay-mobile {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 250;
+  }
+
+  .overlay-mobile.show {
+    display: block;
+  }
+
+  .menu-btn {
+    display: flex !important;
+  }
+}
+
+.menu-btn {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 300;
+  background: #0d0d0d;
+  border: 1px solid #333;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .sidebar-container {
+    width: 260px !important;
+    min-width: 260px !important;
+  }
+
+  .menu-btn {
+    display: flex !important;
+  }
+}
+@media (min-width: 769px) {
+  .menu-btn {
+    display: none !important;
+  }
 }
